@@ -4,162 +4,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VyaparAI - Smart Business Assistant</title>
-
+<title>VyaparAI 2.0</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f3ff;
-  color: #20203a;
+header{
+ padding:22px;
+ background:#151e35;
+ text-align:center;
 }
-
-header {
-  background: white;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+header h1{color:#49e5bd;margin:0}
+header p{color:#b7c4d9}
+.container{padding:18px;max-width:650px;margin:auto}
+.card{
+ background:#192640;
+ padding:20px;
+ border-radius:15px;
+ margin:15px 0;
 }
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #7045dc;
+h2{font-size:20px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:0;
+ border-radius:9px;
+ font-size:16px;
 }
-
-.hero {
-  text-align: center;
-  padding: 55px 15px;
-  background: linear-gradient(135deg,#e9ddff,#dcecff);
+button{
+ background:#35d6ad;
+ color:#071c20;
+ border:0;
+ padding:13px 18px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-.hero h1 {
-  font-size: 34px;
+.result{
+ margin-top:15px;
+ color:#80f5ce;
+ white-space:pre-wrap;
 }
-
-main {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 15px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  margin-bottom: 20px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #ddd;
-}
-
-textarea {
-  width: 100%;
-  min-height: 90px;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 9px;
-  font-size: 16px;
-}
-
-button {
-  background: #7045dc;
-  color: white;
-  padding: 13px 20px;
-  border: none;
-  border-radius: 8px;
-  margin-top: 12px;
-  font-size: 15px;
-}
-
-.result {
-  background: #f0ebff;
-  padding: 15px;
-  border-radius: 8px;
-  margin-top: 12px;
-  white-space: pre-wrap;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-}
+footer{text-align:center;color:#8997ae;padding:20px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">✦ VyaparAI</div>
-  <div>Business Assistant</div>
+<h1>✦ VyaparAI 2.0</h1>
+<p>Your Smart Business Assistant</p>
 </header>
 
-<section class="hero">
-  <h1>Grow Your Business with AI</h1>
-  <p>Smart marketing tools for India's businesses.</p>
-  <h3>Simple. Smart. Powerful.</h3>
-</section>
-
-<main>
+<div class="container">
 
 <div class="card">
-  <h2>✍️ Caption Maker</h2>
-  <textarea id="caption" placeholder="Enter shop or product name"></textarea>
-  <button onclick="makeCaption()">Create Caption</button>
-  <div class="result" id="captionResult">Your caption appears here.</div>
+<h2>👋 Welcome to VyaparAI</h2>
+<p>Grow your business with smart tools.</p>
 </div>
 
 <div class="card">
-  <h2>🎉 Offer Generator</h2>
-  <textarea id="offer" placeholder="Enter your offer details"></textarea>
-  <button onclick="makeOffer()">Create Offer</button>
-  <div class="result" id="offerResult">Your offer appears here.</div>
+<h2>💡 Business Idea Generator</h2>
+<input id="business" placeholder="Enter your business type">
+<button onclick="idea()">Generate Ideas</button>
+<div class="result" id="ideaResult"></div>
 </div>
 
 <div class="card">
-  <h2>💬 Customer Reply Maker</h2>
-  <textarea id="reply" placeholder="Enter customer message"></textarea>
-  <button onclick="makeReply()">Create Reply</button>
-  <div class="result" id="replyResult">Your reply appears here.</div>
+<h2>🧮 Profit Calculator</h2>
+<input type="number" id="sales" placeholder="Total Sales ₹">
+<input type="number" id="cost" placeholder="Total Cost ₹">
+<button onclick="profit()">Calculate Profit</button>
+<div class="result" id="profitResult"></div>
 </div>
 
-</main>
+<div class="card">
+<h2>📝 Business Notes</h2>
+<textarea id="notes" rows="4" placeholder="Write your business notes..."></textarea>
+<button onclick="saveNotes()">Save Notes</button>
+<div class="result" id="noteResult"></div>
+</div>
 
-<footer>
-  © 2026 VyaparAI | Smart Business. Smarter Future.
-</footer>
+</div>
+
+<footer>VyaparAI 2.0 | Smart Business Growth</footer>
 
 <script>
-function makeCaption() {
-  let x = document.getElementById("caption").value.trim();
-  if (!x) return alert("Enter business name");
-
-  document.getElementById("captionResult").innerText =
-    "Welcome to " + x +
-    "! Discover amazing products and great service. Visit us today! ✨";
+function idea(){
+ let b=document.getElementById("business").value.trim();
+ document.getElementById("ideaResult").innerText=
+ b ? "Ideas for "+b+":\n1. Start online marketing\n2. Offer customer discounts\n3. Create a loyalty program\n4. Improve customer service"
+ : "Please enter your business type.";
 }
-
-function makeOffer() {
-  let x = document.getElementById("offer").value.trim();
-  if (!x) return alert("Enter offer details");
-
-  document.getElementById("offerResult").innerText =
-    "🎉 SPECIAL OFFER 🎉\n" + x +
-    "\nVisit us today!";
+function profit(){
+ let s=Number(document.getElementById("sales").value);
+ let c=Number(document.getElementById("cost").value);
+ document.getElementById("profitResult").innerText=
+ "Your Profit: ₹"+(s-c).toLocaleString("en-IN");
 }
-
-function makeReply() {
-  let x = document.getElementById("reply").value.trim();
-  if (!x) return alert("Enter customer message");
-
-  document.getElementById("replyResult").innerText =
-    "Hello! Thank you for contacting us. " +
-    "We are happy to assist you regarding: " + x;
+function saveNotes(){
+ localStorage.setItem("vyaparNotes",document.getElementById("notes").value);
+ document.getElementById("noteResult").innerText="Notes saved successfully!";
 }
+document.getElementById("notes").value=localStorage.getItem("vyaparNotes")||"";
 </script>
-
 </body>
 </html>
+
