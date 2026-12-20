@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VyaparAI - Smart Business Assistant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f3ff;
+  color: #20203a;
+}
+
+header {
+  background: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #7045dc;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 15px;
+  background: linear-gradient(135deg,#e9ddff,#dcecff);
+}
+
+.hero h1 {
+  font-size: 34px;
+}
+
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #ddd;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+button {
+  background: #7045dc;
+  color: white;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.result {
+  background: #f0ebff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ VyaparAI</div>
+  <div>Business Assistant</div>
+</header>
+
+<section class="hero">
+  <h1>Grow Your Business with AI</h1>
+  <p>Smart marketing tools for India's businesses.</p>
+  <h3>Simple. Smart. Powerful.</h3>
+</section>
+
+<main>
+
+<div class="card">
+  <h2>✍️ Caption Maker</h2>
+  <textarea id="caption" placeholder="Enter shop or product name"></textarea>
+  <button onclick="makeCaption()">Create Caption</button>
+  <div class="result" id="captionResult">Your caption appears here.</div>
+</div>
+
+<div class="card">
+  <h2>🎉 Offer Generator</h2>
+  <textarea id="offer" placeholder="Enter your offer details"></textarea>
+  <button onclick="makeOffer()">Create Offer</button>
+  <div class="result" id="offerResult">Your offer appears here.</div>
+</div>
+
+<div class="card">
+  <h2>💬 Customer Reply Maker</h2>
+  <textarea id="reply" placeholder="Enter customer message"></textarea>
+  <button onclick="makeReply()">Create Reply</button>
+  <div class="result" id="replyResult">Your reply appears here.</div>
+</div>
+
+</main>
+
+<footer>
+  © 2026 VyaparAI | Smart Business. Smarter Future.
+</footer>
+
+<script>
+function makeCaption() {
+  let x = document.getElementById("caption").value.trim();
+  if (!x) return alert("Enter business name");
+
+  document.getElementById("captionResult").innerText =
+    "Welcome to " + x +
+    "! Discover amazing products and great service. Visit us today! ✨";
+}
+
+function makeOffer() {
+  let x = document.getElementById("offer").value.trim();
+  if (!x) return alert("Enter offer details");
+
+  document.getElementById("offerResult").innerText =
+    "🎉 SPECIAL OFFER 🎉\n" + x +
+    "\nVisit us today!";
+}
+
+function makeReply() {
+  let x = document.getElementById("reply").value.trim();
+  if (!x) return alert("Enter customer message");
+
+  document.getElementById("replyResult").innerText =
+    "Hello! Thank you for contacting us. " +
+    "We are happy to assist you regarding: " + x;
+}
+</script>
+
+</body>
+</html>
