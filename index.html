@@ -5,62 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VyaparAI 2.0</title>
 <style>
-body{font-family:Arial;background:#101827;color:white;margin:0;padding:20px}
-h1{color:#38d9a9;text-align:center}
-.card{background:#1e293b;padding:18px;margin:15px 0;border-radius:14px}
-input,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border-radius:8px;border:0}
-button{background:#38d9a9;color:#102027;padding:12px;border:0;border-radius:8px;width:100%;font-weight:bold}
-#result{white-space:pre-wrap;margin-top:15px}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#101827;
+  color:white;
+}
+header{text-align:center;padding:20px 0}
+h1{color:#38d9a9;font-size:32px}
+.subtitle{color:#cbd5e1}
+.card{
+  background:#1e293b;
+  padding:20px;
+  margin:18px 0;
+  border-radius:15px;
+}
+h3{color:#38d9a9}
+input,textarea{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:0;
+  border-radius:8px;
+  font-size:16px;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+  width:100%;
+  padding:14px;
+  background:#38d9a9;
+  color:#102027;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+  margin-top:8px;
+}
+button:disabled{opacity:.6}
+#result{
+  white-space:pre-wrap;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#94a3b8;padding:20px}
 </style>
 </head>
+
 <body>
+
+<header>
 <h1>✦ VyaparAI</h1>
-<p style="text-align:center">Business Assistant</p>
-<p style="text-align:center">Grow Your Business with AI</p>
+<p class="subtitle">Business Assistant</p>
+<p>Grow Your Business with AI</p>
+</header>
 
 <div class="card">
-<h3>Business Idea Generator</h3>
-<input id="idea" placeholder="Enter your business interest">
-<button onclick="send('idea')">Generate Idea</button>
+<h3>🤖 AI Business Idea Generator</h3>
+<input id="idea" placeholder="તમારો બિઝનેસ વિચાર લખો...">
+<button id="generateBtn" onclick="send()">Generate Business Idea</button>
 </div>
 
 <div class="card">
-<h3>Profit Calculator</h3>
-<input id="investment" type="number" placeholder="Investment ₹">
-<input id="sales" type="number" placeholder="Sales ₹">
+<h3>💰 Profit Calculator</h3>
+<input id="investment" type="number" min="0" placeholder="Investment ₹">
+<input id="sales" type="number" min="0" placeholder="Total Sales ₹">
 <button onclick="calculate()">Calculate Profit</button>
+<div id="profitResult"></div>
 </div>
 
 <div class="card">
-<h3>Business Note</h3>
-<textarea id="note" placeholder="Write your business note"></textarea>
+<h3>📝 Business Note</h3>
+<textarea id="note" placeholder="તમારી બિઝનેસ નોટ અહીં લખો..."></textarea>
 <button onclick="saveNote()">Save Note</button>
+<button onclick="clearNote()" style="background:#64748b;color:white">Clear Note</button>
 </div>
 
 <div class="card">
-<h3>Result</h3>
-<div id="result">Your result will appear here.</div>
+<h3>✨ VyaparAI Result</h3>
+<div id="result">તમારો AI જવાબ અહીં દેખાશે.</div>
 </div>
+
+<footer>© 2026 VyaparAI 2.0</footer>
 
 <script>
 const API="https://script.google.com/macros/s/AKfycbxKILTa_ZpZWkzEvGApAZH7R8oSiO6algvQgrC6fD96c_VVVZdKeFDKH4pb9Ci3g8iPvw/exec";
 
-function send(type){
-let value=document.getElementById('idea').value;
-document.getElementById('result').innerText=
-"Your business interest: "+value;
+async function send(){
+  const value=document.getElementById("idea").value.trim();
+  const result=document.getElementById("result");
+  const btn=document.getElementById("generateBtn");
+
+  if(!value){
+    result.innerText="Please enter your business question.";
+    return;
+  }
+
+  btn.disabled=true;
+  result.innerText="VyaparAI is thinking...";
+
+  try{
+    const response=await fetch(API,{
+      method:"POST",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+      body:JSON.stringify({message:value})
+    });
+
+    const data=await response.json();
+
+    if(!response.ok || data.error){
+      throw new Error(data.error || "Request failed");
+    }
+
+    result.innerText=data.answer || "No answer received.";
+
+  }catch(error){
+    result.innerText="Connection problem: "+error.message;
+  }finally{
+    btn.disabled=false;
+  }
 }
 
 function calculate(){
-let a=Number(document.getElementById('investment').value);
-let b=Number(document.getElementById('sales').value);
-document.getElementById('result').innerText="Profit: ₹"+(b-a);
+  const investment=Number(document.getElementById("investment").value);
+  const sales=Number(document.getElementById("sales").value);
+  const output=document.getElementById("profitResult");
+
+  if(investment<0 || sales<0 ||
+     document.getElementById("investment").value==="" ||
+     document.getElementById("sales").value===""){
+    output.innerText="Please enter valid amounts.";
+    return;
+  }
+
+  const profit=sales-investment;
+  output.innerText=profit>=0
+    ?"Estimated Profit: ₹"+profit.toLocaleString("en-IN")
+    :"Estimated Loss: ₹"+Math.abs(profit).toLocaleString("en-IN");
 }
 
 function saveNote(){
-document.getElementById('result').innerText=
-"Note: "+document.getElementById('note').value;
+  const note=document.getElementById("note").value;
+  if(!note.trim()){
+    alert("Please write a note first.");
+    return;
+  }
+  try{
+    localStorage.setItem("vyaparAI_note",note);
+    alert("Note saved successfully!");
+  }catch(error){
+    alert("Could not save note on this device.");
+  }
 }
+
+function clearNote(){
+  document.getElementById("note").value="";
+  try{
+    localStorage.removeItem("vyaparAI_note");
+  }catch(error){}
+}
+
+try{
+  document.getElementById("note").value=
+    localStorage.getItem("vyaparAI_note") || "";
+}catch(error){}
 </script>
+
 </body>
 </html>
