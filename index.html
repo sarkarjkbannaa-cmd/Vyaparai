@@ -1,99 +1,66 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VyaparAI 2.0</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial}
-header{background:#17233c;padding:22px;text-align:center}
-header h1{color:#42e5b5;margin:0}
-.container{max-width:650px;margin:auto;padding:16px}
-.card{background:#192943;padding:18px;border-radius:15px;margin:15px 0}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:15px}
-button{background:#42e5b5;color:#071b20;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
-.result{color:#8cf4cd;white-space:pre-wrap;margin-top:12px}
-.chatbox{height:230px;overflow:auto;background:#0e1930;padding:12px;border-radius:10px}
-.msg{padding:10px;margin:7px 0;border-radius:9px;background:#263b59}
-footer{text-align:center;color:#9aa9bd;padding:20px}
+body{font-family:Arial;background:#101827;color:white;margin:0;padding:20px}
+h1{color:#38d9a9;text-align:center}
+.card{background:#1e293b;padding:18px;margin:15px 0;border-radius:14px}
+input,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border-radius:8px;border:0}
+button{background:#38d9a9;color:#102027;padding:12px;border:0;border-radius:8px;width:100%;font-weight:bold}
+#result{white-space:pre-wrap;margin-top:15px}
 </style>
 </head>
 <body>
-<header>
-<h1>✦ VyaparAI 2.0</h1>
-<p>Your Smart Business Assistant</p>
-</header>
-
-<div class="container">
+<h1>✦ VyaparAI</h1>
+<p style="text-align:center">Business Assistant</p>
+<p style="text-align:center">Grow Your Business with AI</p>
 
 <div class="card">
-<h2>🤖 AI Business Chat</h2>
-<div class="chatbox" id="chat">
-<div class="msg">Namaste! Welcome to VyaparAI. Ask me about business.</div>
-</div>
-<input id="question" placeholder="Ask your business question...">
-<button onclick="chat()">Send</button>
+<h3>Business Idea Generator</h3>
+<input id="idea" placeholder="Enter your business interest">
+<button onclick="send('idea')">Generate Idea</button>
 </div>
 
 <div class="card">
-<h2>💡 Business Idea Generator</h2>
-<input id="business" placeholder="Business type">
-<button onclick="idea()">Generate Ideas</button>
-<div class="result" id="ideaResult"></div>
+<h3>Profit Calculator</h3>
+<input id="investment" type="number" placeholder="Investment ₹">
+<input id="sales" type="number" placeholder="Sales ₹">
+<button onclick="calculate()">Calculate Profit</button>
 </div>
 
 <div class="card">
-<h2>🧮 Profit Calculator</h2>
-<input type="number" id="sales" placeholder="Total Sales ₹">
-<input type="number" id="cost" placeholder="Total Cost ₹">
-<button onclick="profit()">Calculate Profit</button>
-<div class="result" id="profitResult"></div>
+<h3>Business Note</h3>
+<textarea id="note" placeholder="Write your business note"></textarea>
+<button onclick="saveNote()">Save Note</button>
 </div>
 
 <div class="card">
-<h2>📝 Business Notes</h2>
-<textarea id="notes" rows="4" placeholder="Write your notes"></textarea>
-<button onclick="saveNotes()">Save Notes</button>
-<div class="result" id="noteResult"></div>
+<h3>Result</h3>
+<div id="result">Your result will appear here.</div>
 </div>
-
-</div>
-
-<footer>VyaparAI 2.0 | Grow Your Business</footer>
 
 <script>
-function chat(){
-let q=document.getElementById("question");
-let v=q.value.trim();
-if(!v)return;
-let box=document.getElementById("chat");
-box.innerHTML+='<div class="msg"><b>You:</b> '+safe(v)+'</div>';
-let answer="I can help you with business ideas, sales planning, customer service and profit calculations. Please tell me more about your business.";
-box.innerHTML+='<div class="msg"><b>VyaparAI:</b> '+answer+'</div>';
-q.value="";
-box.scrollTop=box.scrollHeight;
+const API="https://script.google.com/macros/s/AKfycbxKILTa_ZpZWkzEvGApAZH7R8oSiO6algvQgrC6fD96c_VVVZdKeFDKH4pb9Ci3g8iPvw/exec";
+
+function send(type){
+let value=document.getElementById('idea').value;
+document.getElementById('result').innerText=
+"Your business interest: "+value;
 }
-function safe(s){
-return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function calculate(){
+let a=Number(document.getElementById('investment').value);
+let b=Number(document.getElementById('sales').value);
+document.getElementById('result').innerText="Profit: ₹"+(b-a);
 }
-function idea(){
-let b=document.getElementById("business").value.trim();
-document.getElementById("ideaResult").innerText=b?
-"Ideas for "+b+":\n1. Online promotion\n2. Customer loyalty offers\n3. WhatsApp catalogue\n4. Referral discounts":
-"Enter business type first.";
+
+function saveNote(){
+document.getElementById('result').innerText=
+"Note: "+document.getElementById('note').value;
 }
-function profit(){
-let s=Number(document.getElementById("sales").value);
-let c=Number(document.getElementById("cost").value);
-document.getElementById("profitResult").innerText="Profit: ₹"+(s-c).toLocaleString("en-IN");
-}
-function saveNotes(){
-localStorage.setItem("vyaparNotes",document.getElementById("notes").value);
-document.getElementById("noteResult").innerText="Notes saved!";
-}
-document.getElementById("notes").value=localStorage.getItem("vyaparNotes")||"";
 </script>
 </body>
 </html>
