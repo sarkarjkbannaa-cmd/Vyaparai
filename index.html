@@ -6,53 +6,19 @@
 <title>VyaparAI 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  padding:20px;
-  font-family:Arial,sans-serif;
-  background:#101827;
-  color:white;
-}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#101827;color:white}
 header{text-align:center;padding:20px 0}
-h1{color:#38d9a9;font-size:32px}
+h1,h3{color:#38d9a9}
 .subtitle{color:#cbd5e1}
-.card{
-  background:#1e293b;
-  padding:20px;
-  margin:18px 0;
-  border-radius:15px;
-}
-h3{color:#38d9a9}
-input,textarea{
-  width:100%;
-  padding:13px;
-  margin:8px 0;
-  border:0;
-  border-radius:8px;
-  font-size:16px;
-}
-textarea{min-height:100px;resize:vertical}
-button{
-  width:100%;
-  padding:14px;
-  background:#38d9a9;
-  color:#102027;
-  border:0;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:16px;
-  margin-top:8px;
-}
+.card{background:#1e293b;padding:20px;margin:18px 0;border-radius:15px}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
+textarea{min-height:100px}
+button{width:100%;padding:14px;background:#38d9a9;color:#102027;border:0;border-radius:8px;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer}
 button:disabled{opacity:.6}
-#result{
-  white-space:pre-wrap;
-  line-height:1.6;
-  overflow-wrap:anywhere;
-}
+#result{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
 footer{text-align:center;color:#94a3b8;padding:20px}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -63,23 +29,23 @@ footer{text-align:center;color:#94a3b8;padding:20px}
 
 <div class="card">
 <h3>🤖 AI Business Idea Generator</h3>
-<input id="idea" placeholder="તમારો બિઝનેસ વિચાર લખો...">
-<button id="generateBtn" onclick="send()">Generate Business Idea</button>
+<input id="idea" placeholder="તમારો બિઝનેસ પ્રશ્ન લખો...">
+<button id="generateBtn" type="button">Generate Business Idea</button>
 </div>
 
 <div class="card">
 <h3>💰 Profit Calculator</h3>
 <input id="investment" type="number" min="0" placeholder="Investment ₹">
 <input id="sales" type="number" min="0" placeholder="Total Sales ₹">
-<button onclick="calculate()">Calculate Profit</button>
+<button id="calculateBtn" type="button">Calculate Profit</button>
 <div id="profitResult"></div>
 </div>
 
 <div class="card">
 <h3>📝 Business Note</h3>
 <textarea id="note" placeholder="તમારી બિઝનેસ નોટ અહીં લખો..."></textarea>
-<button onclick="saveNote()">Save Note</button>
-<button onclick="clearNote()" style="background:#64748b;color:white">Clear Note</button>
+<button id="saveBtn" type="button">Save Note</button>
+<button id="clearBtn" type="button" style="background:#64748b;color:white">Clear Note</button>
 </div>
 
 <div class="card">
@@ -90,65 +56,66 @@ footer{text-align:center;color:#94a3b8;padding:20px}
 <footer>© 2026 VyaparAI 2.0</footer>
 
 <script>
-const API = "https://script.google.com/macros/s/AKfycbwbuBbDaBzlydT1evf9dGOmDrmZjjeiwfi3W6ljaZmVk3EkGHnhknbo9k2Bk5VMvYnr/exec";
+const API = "https://script.google.com/macros/s/AKfycbwbuBbDaBzlydT1evf9dGOmDrmZjjeiwfi3WljaZmVk3EkGHnhknbo9k2Bk5VMvYnr/exec";
+
+const idea = document.getElementById("idea");
+const result = document.getElementById("result");
+const generateBtn = document.getElementById("generateBtn");
+
+generateBtn.addEventListener("click", send);
 
 async function send(){
-  const value=document.getElementById("idea").value.trim();
-  const result=document.getElementById("result");
-  const btn=document.getElementById("generateBtn");
+  const message = idea.value.trim();
 
-  if(!value){
-    result.innerText="Please enter your business question.";
+  if(!message){
+    result.innerText = "Please enter your business question.";
+    idea.focus();
     return;
   }
 
-  btn.disabled=true;
-  result.innerText="VyaparAI is thinking...";
+  generateBtn.disabled = true;
+  result.innerText = "VyaparAI is thinking...";
 
   try{
-    const response=await fetch(API,{
+    const response = await fetch(API,{
       method:"POST",
-      headers:{
-        "Content-Type":"text/plain;charset=utf-8"
-      },
-      body:JSON.stringify({message:value})
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({message:message})
     });
 
-    const data=await response.json();
+    const data = await response.json();
 
-    if(!response.ok || data.error){
-      throw new Error(data.error || "Request failed");
-    }
+    if(data.error) throw new Error(data.error);
 
-    result.innerText=data.answer || "No answer received.";
+    result.innerText = data.answer || "No answer received from AI.";
 
   }catch(error){
-    result.innerText="Connection problem: "+error.message;
+    result.innerText = "Connection problem: " + error.message;
   }finally{
-    btn.disabled=false;
+    generateBtn.disabled = false;
   }
 }
 
-function calculate(){
-  const investment=Number(document.getElementById("investment").value);
-  const sales=Number(document.getElementById("sales").value);
-  const output=document.getElementById("profitResult");
+document.getElementById("calculateBtn").addEventListener("click",function(){
+  const investment = Number(document.getElementById("investment").value);
+  const sales = Number(document.getElementById("sales").value);
+  const output = document.getElementById("profitResult");
 
-  if(investment<0 || sales<0 ||
-     document.getElementById("investment").value==="" ||
-     document.getElementById("sales").value===""){
+  if(document.getElementById("investment").value==="" ||
+     document.getElementById("sales").value==="" ||
+     investment<0 || sales<0){
     output.innerText="Please enter valid amounts.";
     return;
   }
 
-  const profit=sales-investment;
-  output.innerText=profit>=0
-    ?"Estimated Profit: ₹"+profit.toLocaleString("en-IN")
-    :"Estimated Loss: ₹"+Math.abs(profit).toLocaleString("en-IN");
-}
+  const profit = sales-investment;
+  output.innerText = profit>=0
+    ? "Estimated Profit: ₹"+profit.toLocaleString("en-IN")
+    : "Estimated Loss: ₹"+Math.abs(profit).toLocaleString("en-IN");
+});
 
-function saveNote(){
-  const note=document.getElementById("note").value;
+document.getElementById("saveBtn").addEventListener("click",function(){
+  const note = document.getElementById("note").value;
   if(!note.trim()){
     alert("Please write a note first.");
     return;
@@ -159,20 +126,17 @@ function saveNote(){
   }catch(error){
     alert("Could not save note on this device.");
   }
-}
+});
 
-function clearNote(){
+document.getElementById("clearBtn").addEventListener("click",function(){
   document.getElementById("note").value="";
-  try{
-    localStorage.removeItem("vyaparAI_note");
-  }catch(error){}
-}
+  localStorage.removeItem("vyaparAI_note");
+});
 
 try{
-  document.getElementById("note").value=
+  document.getElementById("note").value =
     localStorage.getItem("vyaparAI_note") || "";
 }catch(error){}
 </script>
-
 </body>
 </html>
